@@ -41,6 +41,8 @@ pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
 5. 尝试启动 `MBAMainService`；
 6. 提示重启。
 
+注意：IFEO 不会随备份恢复自动删除；想完全回到原版，先运行 `restore-honor-extras.ps1`。
+
 **不包含**：
 
 - 驱动包完整导出（备份时没跑管理员脚本）；
