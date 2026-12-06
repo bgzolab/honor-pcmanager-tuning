@@ -1,77 +1,90 @@
-# 备份记录
+# 备份：生成、校验、恢复
 
-备份在仓库的 `backups/` 目录里；`backups/` 被 Git 忽略，避免把 7GB+ 二进制提交进历史。
+## 为什么
 
-## 1. 两个版本
+卸载奇安信、替换杀软、改荣耀管家组件之前，先留一份本机的荣耀管家文件和配置。出问题时至少有文件、注册表和服务配置可对照。
 
-| 版本 | 文件夹 | 7z | SHA-256 |
-|---|---|---|---|
-| 20.0.0.50 | `backups/HONOR-PCManager-20.0.0.50_2026-12-06` | `backups/HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
-| 20.0.0.60 | `backups/HONOR-PCManager-20.0.0.60_2026-12-06` | `backups/HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
+## 本仓库不附带作者的备份
 
-校验：
+作者的 20.0.0.50/20.0.0.60 备份只在作者本机，**不会随仓库发布**；`backups/` 被 `.gitignore` 忽略，clone 后是空的。
+
+所以不要照着 README 里的路径去找“现成备份”。请用下面的脚本生成自己的。
+
+## 生成自己的备份
+
+管理员 PowerShell，在仓库根目录执行：
 
 ```powershell
+pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1
+
+# 可选：同时生成 7z 和 SHA-256
+pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1 -Archive
+```
+
+默认输出：
+
+```
+backups/HONOR-PCManager-<version>_<date>/
+  files/
+  registry/
+  drivers/
+  config/
+  README.md
+```
+
+`backups/` 已被 Git 忽略。不要把它提交进 Git，也不要在这个仓库执行 `git clean -fdx`。
+
+## 备份内容
+
+- `C:\Program Files\HONOR`
+- `C:\Program Files (x86)\qianxin\ifl`（如果存在）
+- `C:\ProgramData\HONOR`、`C:\ProgramData\QI-ANXIN Tianqing`
+- `%APPDATA%\PCManager`
+- HKLM/HKCU HONOR、Run、卸载项、服务/驱动注册表
+- 服务/驱动/进程/计划任务/启动项/电源配置清单
+- INF 和可读的 DriverStore 驱动目录
+
+## 限制
+
+- 脚本**不会停止服务**；被进程占用的文件（例如奇安信的 LevelDB 日志）可能被跳过。
+- 驱动只做部分复制；不是完整驱动包导出。
+- 不创建系统还原点。建议另行创建还原点。
+- 不包含 Windows 系统镜像，不包含备份的备份。
+
+要更完整，先停相关服务再重新运行，或用荣耀管家自带的修复/安装包。
+
+## 校验
+
+```powershell
+# 自动扫描 backups/
 pwsh -NoProfile -File .\scripts\check-backup.ps1
+
+# 指定一个备份
+pwsh -NoProfile -File .\scripts\check-backup.ps1 `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>'
 ```
 
-## 2. 内容
+脚本检查 `files\Program Files\HONOR`、`registry`、`config` 是否存在，统计文件数；如果有 7z 和 `.sha256.txt`，会校验哈希。
 
-每个备份包含：
-
-```
-files\Program Files\HONOR
-files\Program Files (x86)\qianxin\ifl
-files\ProgramData\HONOR
-files\ProgramData\QI-ANXIN Tianqing
-files\UserAppData\Roaming\PCManager
-registry\*.reg
-drivers\  (INF + 可读的 DriverStore 包)
-config\   (services.csv, drivers.csv, processes.csv, sc-qc.txt, pnputil, manifest)
-README.md
-export-drivers-admin.cmd/.ps1
-```
-
-文件数量：
-
-- 20.0.0.50：HONOR **27,570/27,570**，QAX 数据 **87/87**，QAX 引擎 **140/142**
-- 20.0.0.60：HONOR **27,582/27,582**，QAX 数据 **92/92**，QAX 引擎 **140/142**
-
-## 3. 已知缺口
-
-QAX 的两个 LevelDB 文件在备份时被进程占用，没有复制：
-
-```
-C:\Program Files (x86)\qianxin\ifl\fcEng\defender\xddb\000086.log
-C:\Program Files (x86)\qianxin\ifl\fcEng\defender\xddb\MANIFEST-000085
-```
-
-它们是 QAX 的本地数据库日志，不影响荣耀管家主体还原；如果要 100% 完整，先停 QAX 服务/关自保护再复制。
-
-另一个缺口：备份时没有运行 `export-drivers-admin.cmd`，所以：
-
-- `drivers\exported` 不存在；
-- `config\restore-point.txt` 不存在；
-- 没有系统还原点。
-
-旧版本回滚时，驱动可能需要靠旧安装包/组件安装包，而不是这个备份。
-
-## 4. 备份层级
-
-回滚优先级：
-
-1. **旧安装包 + 系统还原点**（最稳）
-2. **备份文件 + 注册表 + 服务配置**（本目录）
-3. **只有文件**（最后手段，可能需要手动修服务/驱动）
-
-## 5. 恢复
-
-见 `restore.md`。文件/注册表恢复脚本：
+## 恢复
 
 ```powershell
+# 先看计划，不执行
 pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
-  -BackupRoot '.\backups\HONOR-PCManager-20.0.0.60_2026-12-06' `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>'
+
+# 确认执行
+pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>' `
   -Confirm
 ```
 
-驱动不在脚本恢复范围内；脚本会在执行前提示。
+恢复脚本会停止 HONOR/QAX 服务、复制文件、导入注册表、尝试启动 `MBAMainService`，然后提示重启。
+
+**不恢复**：完整驱动包、系统还原点、被跳过的锁定文件。恢复后可能需要荣耀管家修复/重装。
+
+## Git 说明
+
+- `backups/` 被忽略，不会进入公开仓库。
+- 备份可能包含设备 ID、日志和账号相关配置，不要公开分享。
+- 如果想让备份跟着 Git 历史走，请使用 Git LFS 或单独制品库，而不是直接提交 7GB+ 文件。

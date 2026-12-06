@@ -1,5 +1,6 @@
 backups/
 docs/analysis.md
+scripts/ifeo-backup.json
 *.7z
 *.zip
 *.log

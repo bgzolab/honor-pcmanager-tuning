@@ -4,7 +4,15 @@
 
 这是个人维护记录，不是荣耀或微软官方支持。重复操作前先读 `docs/known-issues.md`。
 
-## 机器
+## 先读：这篇适合谁
+
+- **只想让荣耀管家轻量**：先看 `docs/components.md` 的“保留 / 关闭”表；不要直接跑脚本。
+- **想换杀软**：先看 `docs/huorong.md`；不要同时开两个实时防护。
+- **想回滚**：仓库**不附带作者的备份**；先运行 `scripts/backup-honor-pcmanager.ps1` 生成自己的备份。
+- **脚本属于高级操作**：先运行只读的 `scripts/check-state.ps1`，确认输出后再执行会改系统的脚本。
+- 作者的机器不是你的机器；下面的“当前状态”只是案例，不是通用默认值。
+
+## 示例机器（作者机器）
 
 - 型号：HONOR MagicBook Pro 14（ZQC-P）
 - CPU：Intel Core Ultra 5 338H
@@ -13,7 +21,7 @@
 - 系统：Windows 11 专业版 26H2，build 26300.10075
 - 存储：WD Blue SN580 2TB（C:）、KIOXIA 1TB（D:）
 
-## 当前状态
+## 当前状态（作者机器）
 
 - 荣耀电脑管家：**20.0.0.60**
 - 火绒：**6.0.13.4**（已注册到 Windows 安全中心）
@@ -38,7 +46,7 @@
 - `HnUpdateService`：**Manual**（当前仍在运行；下次开机不会自动启动）
 - `QAXDefender.SDK`：**Disabled**（Stopped）；`qspublic` 约 0.4MB
 
-## 做过什么
+## 做过什么（作者机器）
 
 1. 诊断 Modern Standby（S0ix）睡死、WUDFHost 崩溃，以及奇安信/虚拟显示器这一套驱动。
 2. 备份荣耀电脑管家 20.0.0.50 和 20.0.0.60（文件、注册表、服务、驱动、配置）。
@@ -57,72 +65,82 @@ LICENSE
 docs/
   components.md        # 组件清单：保留 / 关闭 / 恢复
   huorong.md           # 奇安信卸载、火绒安装、Defender Passive
-  backup.md            # 备份位置、哈希、缺口
+  backup.md            # 如何生成/校验/恢复自己的备份
   restore.md           # 回滚与恢复手册
   known-issues.md      # 剩余风险和注意事项
 scripts/
-  check-state.ps1
-  disable-honor-extras.ps1
-  restore-honor-extras.ps1
-  set-update-manual.ps1
-  cleanup-qax.ps1
-  check-backup.ps1
-  restore-from-backup.ps1
-  ifeo-backup.json    # 本机变更前的 IFEO 状态
+  backup-honor-pcmanager.ps1  # 生成自己的备份
+  check-state.ps1             # 只读状态检查
+  disable-honor-extras.ps1    # 高级：应用 IFEO
+  restore-honor-extras.ps1    # 高级：撤销 IFEO
+  set-update-manual.ps1       # 高级：更新服务改 Manual
+  cleanup-qax.ps1             # 高级：清理 QAX 残留
+  check-backup.ps1            # 校验自己的备份
+  restore-from-backup.ps1     # 高级：从自己的备份恢复
 ```
 
-个人分析记录 `docs/analysis.md` 仅在本地，已加入 `.gitignore`，不随仓库公开。
+作者的个人分析记录 `docs/analysis.md` 仅在本地，已加入 `.gitignore`，不随仓库公开。
 
-## 快速开始
-
-先看当前状态：
+## 只读检查
 
 ```powershell
 pwsh -NoProfile -File .\scripts\check-state.ps1
 ```
 
-应用可选进程屏蔽（本机已经应用过）：
+## 生成自己的备份
+
+仓库不附带作者的备份；`backups/` 被 `.gitignore` 忽略，clone 后为空。
 
 ```powershell
-pwsh -NoProfile -File .\scripts\disable-honor-extras.ps1
+# 管理员 PowerShell
+pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1
+
+# 可选：同时生成 7z 和 SHA-256
+pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1 -Archive
 ```
 
-撤销屏蔽：
-
-```powershell
-pwsh -NoProfile -File .\scripts\restore-honor-extras.ps1
-```
-
-把荣耀更新服务改成 Manual：
-
-```powershell
-pwsh -NoProfile -File .\scripts\set-update-manual.ps1
-```
-
-校验备份：
-
-```powershell
-pwsh -NoProfile -File .\scripts\check-backup.ps1
-```
-
-## 备份
-
-备份文件在仓库工作区的 `backups/` 目录里。`backups/` 被 Git 忽略，避免把 7GB+ 二进制提交进历史；文件只存在于当前工作区，不在 Git 历史中。
+默认写到 `backups/HONOR-PCManager-<version>_<date>`。详细说明和限制见 `docs/backup.md`。
 
 **不要在这个仓库执行 `git clean -fdx`**，否则 `backups/` 会被删掉。
 
-| 版本 | 文件夹 | 7z | SHA-256 |
-|---|---|---|---|
-| 20.0.0.50 | `backups/HONOR-PCManager-20.0.0.50_2026-12-06` | `backups/HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
-| 20.0.0.60 | `backups/HONOR-PCManager-20.0.0.60_2026-12-06` | `backups/HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
+## 高级操作（会修改系统）
 
-内容、限制和 QAX 两个被占用 LevelDB 文件的说明见 `docs/backup.md`。
+确认已备份、已看懂脚本后再执行：
 
-如果希望备份跟着 Git 历史走（clone 下来就有），需要 Git LFS 或单独的制品库；7.4GB 直接提交不推荐。
+```powershell
+# 应用可选进程屏蔽（IFEO）
+pwsh -NoProfile -File .\scripts\disable-honor-extras.ps1
 
-## IFEO 备份文件
+# 撤销屏蔽
+pwsh -NoProfile -File .\scripts\restore-honor-extras.ps1
 
-`scripts/ifeo-backup.json` 记录本机**变更前**的 IFEO 状态（原本没有 Debugger 值）。`disable-honor-extras.ps1` 不会覆盖已存在的备份文件。如果在另一台机器使用这个仓库，先删除 `scripts/ifeo-backup.json`，让脚本重新捕获那台机器的原始状态。
+# 更新服务改 Manual
+pwsh -NoProfile -File .\scripts\set-update-manual.ps1
+
+# 清理 QAX 残留壳
+pwsh -NoProfile -File .\scripts\cleanup-qax.ps1
+```
+
+`disable-honor-extras.ps1` 第一次运行会生成 `scripts/ifeo-backup.json`，记录本机变更前的 IFEO 状态。该文件已被 `.gitignore` 忽略；不要从别人那里复制，否则恢复时会按别人的原始状态处理。
+
+## 备份与恢复
+
+```powershell
+# 校验自己的备份
+pwsh -NoProfile -File .\scripts\check-backup.ps1 `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>'
+
+# 先看恢复计划（不执行）
+pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>'
+
+# 确认执行
+pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
+  -BackupRoot '.\backups\HONOR-PCManager-<version>_<date>' `
+  -Confirm
+```
+
+`restore-from-backup.ps1` 只恢复文件和注册表，不恢复完整驱动包；恢复后可能需要荣耀管家修复/重装。
 
 ## 免责声明
 
@@ -136,3 +154,4 @@ pwsh -NoProfile -File .\scripts\check-backup.ps1
 - 不要关火绒实时防护，尤其 Defender 已经是 Passive。
 - 睡眠/S0ix 风险是另一条线，见 `docs/known-issues.md`。
 - 备份里可能包含设备 ID 和日志，不要公开分享。
+- 仓库不附带作者的备份；别人的机器状态和你的不同，不要把作者的 20.0.0.50/60 备份当作通用恢复包。

@@ -1,37 +1,88 @@
-# Verify the known HONOR PC Manager backups and hashes.
-# Backups live in <repo>/backups and are ignored by Git.
+# Verify a local HONOR PC Manager backup folder.
+# Usage:
+#   .\check-backup.ps1
+#   .\check-backup.ps1 -BackupRoot .\backups\HONOR-PCManager-<version>_<date>
+# No hard-coded hashes: verification is based on the backup structure and
+# the local .sha256.txt file if one exists.
 
-$repoRoot = Split-Path -Parent $PSScriptRoot
-$backupRoot = Join-Path $repoRoot 'backups'
-
-$items = @(
-    [pscustomobject]@{
-        Version = '20.0.0.50'
-        Folder  = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.50_2026-12-06'
-        Archive = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.50_2026-12-06.7z'
-        Hash    = '0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2'
-    },
-    [pscustomobject]@{
-        Version = '20.0.0.60'
-        Folder  = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.60_2026-12-06'
-        Archive = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.60_2026-12-06.7z'
-        Hash    = '595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9'
-    }
+param(
+    [string]$BackupRoot
 )
 
-foreach ($item in $items) {
-    Write-Host "=== $($item.Version) ==="
-    Write-Host "Folder:  $(if (Test-Path $item.Folder) { 'OK' } else { 'MISSING' })  $($item.Folder)"
-    if (-not (Test-Path $item.Archive)) {
-        Write-Host "Archive: MISSING  $($item.Archive)"
-        continue
+$ErrorActionPreference = 'Continue'
+$repoRoot = Split-Path -Parent $PSScriptRoot
+
+if (-not $BackupRoot) {
+    $BackupRoot = Join-Path $repoRoot 'backups'
+}
+
+if (-not (Test-Path $BackupRoot)) {
+    Write-Host "No backup directory found: $BackupRoot"
+    Write-Host 'Create one with scripts/backup-honor-pcmanager.ps1.'
+    exit 0
+}
+
+if (Test-Path (Join-Path $BackupRoot 'files\Program Files\HONOR')) {
+    $backups = @(Get-Item -LiteralPath $BackupRoot)
+} else {
+    $backups = @(Get-ChildItem -LiteralPath $BackupRoot -Directory -Filter 'HONOR-PCManager-*' -ErrorAction SilentlyContinue |
+        Sort-Object LastWriteTime -Descending)
+}
+
+if ($backups.Count -eq 0) {
+    Write-Host "No HONOR-PCManager-* backup folders found under $BackupRoot."
+    Write-Host 'Create one with scripts/backup-honor-pcmanager.ps1.'
+    exit 0
+}
+
+foreach ($backup in $backups) {
+    Write-Host "=== $($backup.Name) ==="
+    $required = @(
+        'files\Program Files\HONOR',
+        'registry',
+        'config'
+    )
+    $ok = $true
+    foreach ($relative in $required) {
+        $path = Join-Path $backup.FullName $relative
+        if (Test-Path $path) {
+            Write-Host "  OK: $relative"
+        } else {
+            Write-Host "  MISSING: $relative"
+            $ok = $false
+        }
     }
-    $actual = (Get-FileHash -Path $item.Archive -Algorithm SHA256).Hash
-    if ($actual -eq $item.Hash) {
-        Write-Host "Archive: OK  $($item.Archive)"
+
+    $manifest = Join-Path $backup.FullName 'config\manifest.csv'
+    if (Test-Path $manifest) {
+        $count = (Get-ChildItem $backup.FullName -Recurse -File -Force -ErrorAction SilentlyContinue).Count
+        Write-Host "  Files: $count"
     } else {
-        Write-Host "Archive: HASH MISMATCH  $($item.Archive)"
-        Write-Host "  expected: $($item.Hash)"
-        Write-Host "  actual:   $actual"
+        Write-Host '  WARN: config\manifest.csv not found'
+    }
+
+    $archive = "$($backup.FullName).7z"
+    if (Test-Path $archive) {
+        $actual = (Get-FileHash $archive -Algorithm SHA256).Hash
+        $hashFile = "$archive.sha256.txt"
+        if (Test-Path $hashFile) {
+            $expected = (Get-Content $hashFile -First 1).Split(' ')[0]
+            if ($actual -eq $expected) {
+                Write-Host "  Archive: OK ($([IO.Path]::GetFileName($archive)))"
+            } else {
+                Write-Host "  Archive: HASH MISMATCH ($([IO.Path]::GetFileName($archive)))"
+                $ok = $false
+            }
+        } else {
+            Write-Host "  Archive: present, SHA-256 $actual"
+        }
+    } else {
+        Write-Host '  Archive: not present (folder backup only)'
+    }
+
+    if (-not $ok) {
+        Write-Host '  RESULT: incomplete'
+    } else {
+        Write-Host '  RESULT: OK'
     }
 }
