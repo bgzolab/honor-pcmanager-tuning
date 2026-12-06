@@ -1,16 +1,20 @@
 # Verify the known HONOR PC Manager backups and hashes.
+# Backups live in <repo>/backups and are ignored by Git.
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$backupRoot = Join-Path $repoRoot 'backups'
 
 $items = @(
     [pscustomobject]@{
         Version = '20.0.0.50'
-        Folder  = 'D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06'
-        Archive = 'D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06.7z'
+        Folder  = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.50_2026-12-06'
+        Archive = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.50_2026-12-06.7z'
         Hash    = '0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2'
     },
     [pscustomobject]@{
         Version = '20.0.0.60'
-        Folder  = 'D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06'
-        Archive = 'D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06.7z'
+        Folder  = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.60_2026-12-06'
+        Archive = Join-Path $backupRoot 'HONOR-PCManager-20.0.0.60_2026-12-06.7z'
         Hash    = '595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9'
     }
 )

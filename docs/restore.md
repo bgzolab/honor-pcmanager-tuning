@@ -17,18 +17,18 @@ pwsh -NoProfile -File .\scripts\restore-honor-extras.ps1
 
 ## 2. 恢复整个荣耀电脑管家版本
 
-前提：`D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06` 存在。
+前提：`backups\HONOR-PCManager-20.0.0.60_2026-12-06` 存在（在仓库根目录执行下面的命令）。
 
 管理员 PowerShell：
 
 ```powershell
 # 先看会做什么，不执行
 pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
-  -BackupRoot 'D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06'
+  -BackupRoot '.\backups\HONOR-PCManager-20.0.0.60_2026-12-06'
 
 # 确认执行
 pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
-  -BackupRoot 'D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06' `
+  -BackupRoot '.\backups\HONOR-PCManager-20.0.0.60_2026-12-06' `
   -Confirm
 ```
 

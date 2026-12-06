@@ -1,13 +1,13 @@
 # 备份记录
 
-备份不在这个仓库里；它们保存在 `D:\Backup`。
+备份在仓库的 `backups/` 目录里；`backups/` 被 Git 忽略，避免把 7GB+ 二进制提交进历史。
 
 ## 1. 两个版本
 
 | 版本 | 文件夹 | 7z | SHA-256 |
 |---|---|---|---|
-| 20.0.0.50 | `D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06` | `D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
-| 20.0.0.60 | `D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06` | `D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
+| 20.0.0.50 | `backups/HONOR-PCManager-20.0.0.50_2026-12-06` | `backups/HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
+| 20.0.0.60 | `backups/HONOR-PCManager-20.0.0.60_2026-12-06` | `backups/HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
 
 校验：
 
@@ -70,7 +70,7 @@ C:\Program Files (x86)\qianxin\ifl\fcEng\defender\xddb\MANIFEST-000085
 
 ```powershell
 pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
-  -BackupRoot 'D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06' `
+  -BackupRoot '.\backups\HONOR-PCManager-20.0.0.60_2026-12-06' `
   -Confirm
 ```
 

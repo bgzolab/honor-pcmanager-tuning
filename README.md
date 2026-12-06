@@ -105,12 +105,12 @@ pwsh -NoProfile -File .\scripts\check-backup.ps1
 
 ## Backups
 
-The backups are not stored in this repository. They live on `D:`:
+The backup files live in `backups/` inside this working tree. `backups/` is ignored by Git to avoid committing multi-GB binaries; the files are local to this checkout, not part of the Git history.
 
 | Version | Folder | Archive | SHA-256 |
 |---|---|---|---|
-| 20.0.0.50 | `D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06` | `D:\Backup\HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
-| 20.0.0.60 | `D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06` | `D:\Backup\HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
+| 20.0.0.50 | `backups/HONOR-PCManager-20.0.0.50_2026-12-06` | `backups/HONOR-PCManager-20.0.0.50_2026-12-06.7z` | `0149034D3C5FDDE6ABB76C17AE47DEC9F268410BE01A73B5A33942202917A1F2` |
+| 20.0.0.60 | `backups/HONOR-PCManager-20.0.0.60_2026-12-06` | `backups/HONOR-PCManager-20.0.0.60_2026-12-06.7z` | `595272F5282F3334A6077408A2211181A0DA8805F02068D08942D33E8C0DEDF9` |
 
 See `docs/backup.md` for contents, limitations and the two QAX LevelDB files that were locked during backup.
 
