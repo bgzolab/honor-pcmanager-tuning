@@ -1,4 +1,5 @@
 backups/
+docs/analysis.md
 *.7z
 *.zip
 *.log

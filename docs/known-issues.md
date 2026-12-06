@@ -11,7 +11,7 @@
 - 页面文件从 4.5G 加到 16G（C: 清空间后，或 D: 加 16G）；
 - BIOS/EC 和 Intel Arc 驱动更新。
 
-相关命令/位置见 `analysis.md` 和 `restore.md`。这比管家瘦身更影响稳定性。
+相关命令/位置见 `restore.md` 和 `components.md`。这比管家瘦身更影响稳定性。
 
 ## 2. 托盘图标"消失"
 

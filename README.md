@@ -53,8 +53,8 @@
 
 ```
 README.md
+LICENSE
 docs/
-  analysis.md          # 完整诊断与处理记录
   components.md        # 组件清单：保留 / 关闭 / 恢复
   huorong.md           # 奇安信卸载、火绒安装、Defender Passive
   backup.md            # 备份位置、哈希、缺口
@@ -70,6 +70,8 @@ scripts/
   restore-from-backup.ps1
   ifeo-backup.json    # 本机变更前的 IFEO 状态
 ```
+
+个人分析记录 `docs/analysis.md` 仅在本地，已加入 `.gitignore`，不随仓库公开。
 
 ## 快速开始
 
@@ -121,6 +123,10 @@ pwsh -NoProfile -File .\scripts\check-backup.ps1
 ## IFEO 备份文件
 
 `scripts/ifeo-backup.json` 记录本机**变更前**的 IFEO 状态（原本没有 Debugger 值）。`disable-honor-extras.ps1` 不会覆盖已存在的备份文件。如果在另一台机器使用这个仓库，先删除 `scripts/ifeo-backup.json`，让脚本重新捕获那台机器的原始状态。
+
+## 免责声明
+
+本项目是个人维护记录，与 HONOR、奇安信、火绒、Microsoft 均无关联。按本文操作可能影响保修、系统稳定性、安全防护；请先备份并自行评估风险。这不是安全建议，不要在生产机或他人设备上直接照搬。
 
 ## 注意事项
 
