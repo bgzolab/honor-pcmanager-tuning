@@ -11,10 +11,15 @@
 
 [^custom-rules]: [QQ 正在尝试读取你的浏览记录 - V2EX](https://www.v2ex.com/t/745030)
 
+> 前奇安信员工，非产品线，天擎防护能力怎么样我不好说，但是监控能力我是说见识过的😀
+> 国外产品的话也可以去看看美国佬的 sentinelone ，金拱门和漂亮国麦当劳用的都是这个
+> https://www.v2ex.com/t/1063399
+
 ## 适合谁
 
 - **只想让荣耀管家轻量**：先看 `docs/components.md` 的“保留 / 关闭”表；不要直接跑脚本。
 - **想换杀软**：先看 `docs/huorong.md`；不要同时开两个实时防护。
+- **想加固火绒**：先看 `docs/huorong-rules.md`；规则是可选层，不导入也能正常用。
 - **想回滚**：仓库**不附带作者的备份**；先运行 `scripts/backup-honor-pcmanager.ps1` 生成自己的备份。
 - **脚本属于高级操作**：先运行只读的 `scripts/check-state.ps1`，确认输出后再执行会改系统的脚本。
 - 作者的机器不是你的机器；下面的“当前状态”只是案例，不是通用默认值。
@@ -72,9 +77,12 @@ LICENSE
 docs/
   components.md        # 组件清单：保留 / 关闭 / 恢复
   huorong.md           # 奇安信卸载、火绒安装、Defender Passive
+  huorong-rules.md     # 火绒 6.0 自定义 HIPS 规则说明
   backup.md            # 如何生成/校验/恢复自己的备份
   restore.md           # 回滚与恢复手册
   known-issues.md      # 剩余风险和注意事项
+rules/
+  huorong-hips-rules.json  # 可直接导入的火绒 6.x 规则
 scripts/
   backup-honor-pcmanager.ps1  # 生成自己的备份
   check-state.ps1             # 只读状态检查
@@ -109,6 +117,12 @@ pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1 -Archive
 默认写到 `backups/HONOR-PCManager-<version>_<date>`。详细说明和限制见 `docs/backup.md`。
 
 **不要在这个仓库执行 `git clean -fdx`**，否则 `backups/` 会被删掉。
+
+## 火绒自定义规则（可选）
+
+`rules/huorong-hips-rules.json` 是 21 条火绒 6.x 自定义 HIPS 规则，补内置防护的空档；默认 20 条启用，`[严格]` 那条关闭。导入步骤、规则表、误报处理见 `docs/huorong-rules.md`。
+
+不导入也能正常用火绒；它只是可选的加固层，不替代实时防护。
 
 ## 高级操作（会修改系统）
 

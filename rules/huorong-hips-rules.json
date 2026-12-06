@@ -1,0 +1,1050 @@
+{
+  "ver": "6.0",
+  "tag": "hipsuser",
+  "data": [
+    {
+      "id": 9001,
+      "power": 1,
+      "name": "[Office] Word 拉起脚本宿主",
+      "procname": "*\\WINWORD.EXE",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9002,
+      "power": 1,
+      "name": "[Office] Excel 拉起脚本宿主",
+      "procname": "*\\EXCEL.EXE",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9003,
+      "power": 1,
+      "name": "[Office] PowerPoint 拉起脚本宿主",
+      "procname": "*\\POWERPNT.EXE",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9004,
+      "power": 1,
+      "name": "[Office] WPS 文字 拉起脚本宿主",
+      "procname": "*\\wps.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9005,
+      "power": 1,
+      "name": "[Office] WPS 表格 拉起脚本宿主",
+      "procname": "*\\et.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9006,
+      "power": 1,
+      "name": "[Office] WPS 演示 拉起脚本宿主",
+      "procname": "*\\wpp.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\powershell.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\pwsh.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cmd.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\regsvr32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\rundll32.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\certutil.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\bitsadmin.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9007,
+      "power": 1,
+      "name": "[隐私] PowerShell 读取浏览器数据",
+      "procname": "*\\powershell.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Login Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Cookies*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Web Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\Local State*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9008,
+      "power": 1,
+      "name": "[隐私] PowerShell 7 读取浏览器数据",
+      "procname": "*\\pwsh.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Login Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Cookies*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Web Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\Local State*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9009,
+      "power": 1,
+      "name": "[隐私] WScript 读取浏览器数据",
+      "procname": "*\\wscript.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Login Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Cookies*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Web Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\Local State*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9010,
+      "power": 1,
+      "name": "[隐私] CScript 读取浏览器数据",
+      "procname": "*\\cscript.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Login Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Cookies*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\*\\Web Data*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\User Data\\Local State*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9011,
+      "power": 1,
+      "name": "[勒索] 伪装文档双扩展名",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.pdf.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.doc.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.docx.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.xls.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.xlsx.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.ppt.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.pptx.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.jpg.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.jpeg.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.png.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.txt.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.zip.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.rar.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.7z.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.pdf.lnk",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.docx.lnk",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.jpg.lnk",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9012,
+      "power": 0,
+      "name": "[严格] 文档被追加扩展名",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.docx.>",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.xlsx.>",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.pptx.>",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.pdf.>",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.jpg.>",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*.png.>",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9013,
+      "power": 1,
+      "name": "[系统] 辅助功能程序被替换",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\sethc.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\utilman.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\osk.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\magnify.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\AtBroker.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\DisplaySwitch.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Windows\\System32\\Narrator.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9014,
+      "power": 1,
+      "name": "[系统] Defender 排除项被修改",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9015,
+      "power": 1,
+      "name": "[系统] UAC 绕过注册表",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_CURRENT_USER\\Software\\Classes\\ms-settings\\shell\\open\\command*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_CURRENT_USER\\Software\\Classes\\mscfile\\shell\\open\\command*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_CURRENT_USER\\Software\\Classes\\exefile\\shell\\open\\command*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_CURRENT_USER\\Software\\Classes\\Folder\\shell\\open\\command*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9016,
+      "power": 1,
+      "name": "[脚本] 阻止 mshta/wscript/cscript 启动",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\mshta.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\wscript.exe",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\cscript.exe",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9017,
+      "power": 1,
+      "name": "[脚本] regsvr32 从下载目录加载 DLL",
+      "procname": "*\\regsvr32.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Downloads\\*.dll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Downloads\\*.ocx",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Desktop\\*.dll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Desktop\\*.ocx",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9018,
+      "power": 1,
+      "name": "[脚本] rundll32 从下载目录加载 DLL",
+      "procname": "*\\rundll32.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Downloads\\*.dll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Downloads\\*.ocx",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Desktop\\*.dll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\Users\\*\\Desktop\\*.ocx",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9019,
+      "power": 1,
+      "name": "[脚本] 阻止从回收站/卷影执行",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 3,
+      "policies": [
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\$Recycle.Bin\\*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\RECYCLER\\*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 0,
+          "action_type": 16,
+          "res_path": "*\\System Volume Information\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9020,
+      "power": 1,
+      "name": "[脚本] PowerShell 写服务注册表",
+      "procname": "*\\powershell.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9021,
+      "power": 1,
+      "name": "[脚本] PowerShell 7 写服务注册表",
+      "procname": "*\\pwsh.exe",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*",
+          "res_cmdline": "*"
+        }
+      ]
+    }
+  ]
+}

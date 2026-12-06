@@ -1,0 +1,114 @@
+# 火绒 6.0 自定义 HIPS 规则
+
+`rules/huorong-hips-rules.json` 是给火绒 6.x 用的一组自定义规则，共 21 条，默认启用 20 条、关闭 1 条。
+
+它不替代火绒的病毒防护，也不是“万能防毒包”，只补内置防护没覆盖的行为：Office 拉起脚本宿主、脚本宿主偷浏览器数据、伪装文档、辅助功能后门、UAC 绕过等。内置防护已经覆盖的启动项、IFEO、hosts、MBR、certutil 下载等，这里不重复。
+
+## 适用版本
+
+- 火绒安全软件 6.x（作者机器：6.0.13.4）
+- Windows 10 / 11
+- 火绒 5.0 不保证能用；6.0 的规则文件多了 `cmdline`、`p_procname`、`p_cmdline`、`res_cmdline` 字段
+
+## 导入前
+
+先导出你现有的自定义规则：自定义规则 → 导出。导入是追加/合并，不是替换；已有规则多的话先留一份。
+
+## 导入
+
+1. 火绒主界面 → 防护中心 → 高级防护 → 自定义规则，打开开关。
+2. 点“自定义规则”右侧的设置 → 导入 → 选 `rules/huorong-hips-rules.json`。
+3. 导入后确认：20 条启用，`[严格] 文档被追加扩展名` 是关闭的。
+4. “自动处理”页不用导入；本仓库不带 `auto.json`，弹窗时选“允许并记住”即可。
+
+## 规则在做什么
+
+| 规则 | 默认 | 触发条件 |
+| --- | --- | --- |
+| `[Office] Word / Excel / PowerPoint 拉起脚本宿主` | 询问 | Office 启动 PowerShell、cmd、mshta、wscript、cscript、regsvr32、rundll32、certutil、bitsadmin |
+| `[Office] WPS 文字 / 表格 / 演示 拉起脚本宿主` | 询问 | 同上，针对 WPS |
+| `[隐私] PowerShell / PowerShell 7 / WScript / CScript 读取浏览器数据` | 询问 | 读取 Chrome/Edge 的 Login Data、Cookies、Web Data、Local State，或 Firefox 配置目录 |
+| `[勒索] 伪装文档双扩展名` | 询问 | 创建/改名/删除 `*.pdf.exe`、`*.docx.exe`、`*.jpg.lnk` 等 |
+| `[严格] 文档被追加扩展名` | **关闭** | 创建/改名/删除 `*.docx.xxx` 等；备份软件也会触发，确认能接受再开 |
+| `[系统] 辅助功能程序被替换` | 询问 | 修改/删除 sethc、utilman、osk、magnify、AtBroker、DisplaySwitch、Narrator |
+| `[系统] Defender 排除项被修改` | 询问 | 写 Defender 的 Exclusions 或 Policies |
+| `[系统] UAC 绕过注册表` | 询问 | 写 HKCU 下的 ms-settings、mscfile、exefile、Folder shell open command |
+| `[脚本] 阻止 mshta/wscript/cscript 启动` | 询问 | 任何程序启动这三个脚本宿主 |
+| `[脚本] regsvr32 / rundll32 从下载目录加载 DLL` | 询问 | 从 Downloads 或 Desktop 读 dll/ocx |
+| `[脚本] 阻止从回收站/卷影执行` | **阻止** | 从 `$Recycle.Bin`、`RECYCLER`、`System Volume Information` 启动程序 |
+| `[脚本] PowerShell / PowerShell 7 写服务注册表` | 询问 | 直接写 `HKLM\SYSTEM\CurrentControlSet\Services` |
+
+完整路径见 `rules/huorong-hips-rules.json`。规则按程序拆开，实际名字是 `[Office] Word 拉起脚本宿主` 这种；表里把同类合并展示。
+
+## 处理方式
+
+- **询问**（默认）：弹窗，等你选允许/阻止。适合可能误报的行为。
+- **阻止**：直接拦，不弹窗。只有 `[脚本] 阻止从回收站/卷影执行` 用这个。
+
+想更严：把某条规则的“询问”改成“阻止”。想少弹窗：关掉对应规则，不要关整个自定义防护。
+
+## 弹窗了怎么办
+
+1. 先看“发起程序”是不是你刚打开的东西。
+2. 是你自己运行的安装器/脚本 → 允许，可勾选“记住”。
+3. 不是你启动的，尤其是 Office 文档、下载的 PDF、陌生脚本 → 阻止，然后全盘扫描。
+4. 同一条规则一天弹很多次 → 说明它不适合你的用法，关掉这一条，别把整组关掉。
+
+## 为什么没有照搬现成规则包
+
+- 火绒 6 的“系统防护 → 基础防护”已经覆盖大部分经典规则：Run/RunOnce、IFEO Debugger、AppInit_DLLs、Winlogon、hosts、MBR、certutil/bitsadmin 下载、mshta/PowerShell 可疑命令行、vssadmin 删除等。再抄一遍只会双弹窗。
+- 老规则包的路径停在 Windows 7/10 和 Office 2016：`*\Windows\Sys?????\*.exe`、旧版浏览器目录、`EQNEDT32.EXE` 等，在 11 上不是不触发，就是误报。
+- 大量“禁止 XX 安装”是按品牌列路径，软件改名/换目录就失效，还会挡住正常安装。本仓库不维护品牌黑名单。
+- 许可证：JerryLinLinLin 和 XPancc 的规则是 GPL-3.0，tutugreen 和 pansila gist 没有许可证，直接复制会有许可证问题（本仓库是 MIT）。这里的规则是重写的，只参考行为思路和 6.0 字段格式（Linzh7 是 MIT）。
+
+## 自己加一条：保护目录
+
+比如保护 `D:\work` 不被随便改：
+
+```json
+{
+  "id": 9101,
+  "power": 1,
+  "name": "[自定义] 保护工作目录",
+  "procname": "*",
+  "cmdline": "*",
+  "p_procname": "*",
+  "p_cmdline": "*",
+  "treatment": 1,
+  "policies": [
+    {
+      "montype": 1,
+      "action_type": 13,
+      "res_path": "D:\\work\\*",
+      "res_cmdline": "*"
+    }
+  ]
+}
+```
+
+- `id` 不能和现有规则重复。
+- `montype`：0 程序执行，1 文件，2 注册表。
+- `action_type`：1 创建，2 读取，4 修改，8 删除，16 执行；可以相加，13 = 创建+修改+删除。
+- `treatment`：1 询问，3 阻止。
+- 改完先用 JSON 校验工具检查，再重新导入。
+
+## 回滚
+
+- 删除规则：自定义规则 → 选中 → 删除。
+- 恢复导入前的状态：把导入前导出的规则文件再导入。
+- 规则只存在火绒的 `hips.db` 里，不改系统文件；卸载火绒会一起清掉。
+
+## 来源
+
+- [JerryLinLinLin/Huorong-ATP-Rules](https://github.com/JerryLinLinLin/Huorong-ATP-Rules)（GPL-3.0）
+- [Linzh7/Huorong-HIPS](https://github.com/Linzh7/Huorong-HIPS)（MIT）
+- [XPancc/Huorong-Rules](https://github.com/XPancc/Huorong-Rules)（GPL-3.0）
+- [12sdj/Huorong-Internet-Security-HIPSRules](https://github.com/12sdj/Huorong-Internet-Security-HIPSRules)（MIT）
+- [tutugreen/Huorong-Rules](https://github.com/tutugreen/Huorong-Rules)
+- [pansila 的 gist](https://gist.github.com/pansila/981708b1fa0ec75b93ef5e7d4bef8a74)
+
+## 风险
+
+- HIPS 只按进程路径和文件/注册表路径判断，不看代码签名、哈希或行为链；判断错就会放行或误拦。
+- 阻止 Windows Update、驱动安装、安装器时，可能让更新或安装失败；不确定就选允许。
+- 不要把自定义规则当唯一防护，火绒的实时防护和病毒库仍然要开。

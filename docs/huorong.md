@@ -118,3 +118,7 @@ Set-MpPreference -ScanScheduleDay 8
 3. 重启。
 4. 如果 QAX 服务/驱动不完整，运行荣耀电脑管家的修复，或重新安装对应版本。
 5. QAX 的 2 个 LevelDB 日志没有备份，见 `backup.md`；它们不影响引擎恢复。
+
+## 7. 自定义规则（可选）
+
+火绒 6 的自定义 HIPS 规则见 `huorong-rules.md`，文件在 `rules/huorong-hips-rules.json`。不导入也能正常用；它补的是内置防护没覆盖的行为，导入前先导出旧规则。
