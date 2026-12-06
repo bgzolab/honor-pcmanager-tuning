@@ -155,3 +155,7 @@ pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
 - 睡眠/S0ix 风险是另一条线，见 `docs/known-issues.md`。
 - 备份里可能包含设备 ID 和日志，不要公开分享。
 - 仓库不附带作者的备份；别人的机器状态和你的不同，不要把作者的 20.0.0.50/60 备份当作通用恢复包。
+
+## AI 组件相关
+
+https://github.com/ZiyanZhuang/HONOR-AI-Service-Disable-Scripts
