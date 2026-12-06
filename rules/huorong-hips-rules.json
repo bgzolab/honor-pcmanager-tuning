@@ -471,7 +471,19 @@
         {
           "montype": 1,
           "action_type": 2,
-          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_path": "*\\logins.json",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\key4.db",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\cookies.sqlite",
           "res_cmdline": "*"
         }
       ]
@@ -513,7 +525,19 @@
         {
           "montype": 1,
           "action_type": 2,
-          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_path": "*\\logins.json",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\key4.db",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\cookies.sqlite",
           "res_cmdline": "*"
         }
       ]
@@ -555,7 +579,19 @@
         {
           "montype": 1,
           "action_type": 2,
-          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_path": "*\\logins.json",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\key4.db",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\cookies.sqlite",
           "res_cmdline": "*"
         }
       ]
@@ -597,7 +633,19 @@
         {
           "montype": 1,
           "action_type": 2,
-          "res_path": "*\\Roaming\\Mozilla\\Firefox\\Profiles\\*",
+          "res_path": "*\\logins.json",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\key4.db",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 2,
+          "res_path": "*\\cookies.sqlite",
           "res_cmdline": "*"
         }
       ]

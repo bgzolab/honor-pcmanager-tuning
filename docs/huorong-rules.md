@@ -27,7 +27,7 @@
 | --- | --- | --- |
 | `[Office] Word / Excel / PowerPoint 拉起脚本宿主` | 询问 | Office 启动 PowerShell、cmd、mshta、wscript、cscript、regsvr32、rundll32、certutil、bitsadmin |
 | `[Office] WPS 文字 / 表格 / 演示 拉起脚本宿主` | 询问 | 同上，针对 WPS |
-| `[隐私] PowerShell / PowerShell 7 / WScript / CScript 读取浏览器数据` | 询问 | 读取 Chrome/Edge 的 Login Data、Cookies、Web Data、Local State，或 Firefox 配置目录 |
+| `[隐私] PowerShell / PowerShell 7 / WScript / CScript 读取浏览器数据` | 询问 | 读取 Chrome/Edge 的 Login Data、Cookies、Web Data、Local State，或 Firefox 的 logins.json、key4.db、cookies.sqlite（标准路径和 scoop persist 都算） |
 | `[勒索] 伪装文档双扩展名` | 询问 | 创建/改名/删除 `*.pdf.exe`、`*.docx.exe`、`*.jpg.lnk` 等 |
 | `[严格] 文档被追加扩展名` | **关闭** | 创建/改名/删除 `*.docx.xxx` 等；备份软件也会触发，确认能接受再开 |
 | `[系统] 辅助功能程序被替换` | 询问 | 修改/删除 sethc、utilman、osk、magnify、AtBroker、DisplaySwitch、Narrator |
@@ -39,6 +39,21 @@
 | `[脚本] PowerShell / PowerShell 7 写服务注册表` | 询问 | 直接写 `HKLM\SYSTEM\CurrentControlSet\Services` |
 
 完整路径见 `rules/huorong-hips-rules.json`。规则按程序拆开，实际名字是 `[Office] Word 拉起脚本宿主` 这种；表里把同类合并展示。
+
+## scoop 用户看这里
+
+规则匹配的是进程路径和文件/注册表路径，不区分软件是 exe 安装还是 scoop 安装。用实际目录验证过：
+
+| 位置 | 是否覆盖 |
+| --- | --- |
+| Chrome/Edge 标准 `User Data` | 是 |
+| `scoop\persist\chromium\User Data`、`ungoogled-chromium\User Data` | 是，`*\User Data\*` 不要求固定父目录 |
+| `scoop\persist\firefox-*\...\logins.json`、`key4.db`、`cookies.sqlite` | 是，按文件名匹配 |
+| `scoop\apps\<app>\current\...` 里的程序启动 | 不按安装位置判断信任，没有目录白名单/黑名单 |
+| scoop 里的 Python / Node / Bun 读浏览器数据 | 不拦；只把 PowerShell、pwsh、wscript、cscript 当脚本宿主 |
+| regsvr32 / rundll32 从 `scoop\apps`、`scoop\persist` 加载 DLL | 不拦；只限 Downloads 和 Desktop，避免安装器误报 |
+
+`scoop\apps\<app>\current` 在升级时会指向新版本，`persist` 不会；规则在运行时按实际路径匹配，所以升级不影响，也不用改规则。
 
 ## 处理方式
 
