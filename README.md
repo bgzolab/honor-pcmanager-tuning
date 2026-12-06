@@ -4,7 +4,7 @@
 
 这是个人维护记录，不是荣耀或微软官方支持。重复操作前先读 `docs/known-issues.md`。
 
-## 动机(HoRong vs QiAnXin)
+## 动机 (HoRong vs QiAnXin)
 
 1. 自定义规则[^custom-rules]
 2. 拦截弹窗
@@ -163,6 +163,14 @@ pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
 - 备份里可能包含设备 ID 和日志，不要公开分享。
 - 仓库不附带作者的备份；别人的机器状态和你的不同，不要把作者的 20.0.0.50/60 备份当作通用恢复包。
 
-## AI 组件相关
+## 友情链接
 
-https://github.com/ZiyanZhuang/HONOR-AI-Service-Disable-Scripts
+1. Honor 禁用 AI 组件相关 https://github.com/ZiyanZhuang/HONOR-AI-Service-Disable-Scripts
+2. 火绒规则相关：
+  1. https://github.com/tutugreen/Huorong-Rules
+  2. https://github.com/JerryLinLinLin/Huorong-ATP-Rules
+  3. https://github.com/12sdj/Huorong-Internet-Security-HIPSRules
+  4. https://gist.github.com/pansila/981708b1fa0ec75b93ef5e7d4bef8a74
+  5. https://github.com/tutugreen/Huorong-Rules
+  6. https://github.com/Linzh7/Huorong-HIPS
+
