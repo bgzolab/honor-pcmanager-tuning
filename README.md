@@ -4,7 +4,14 @@
 
 这是个人维护记录，不是荣耀或微软官方支持。重复操作前先读 `docs/known-issues.md`。
 
-## 先读：这篇适合谁
+## 动机(HoRong vs QiAnXin)
+
+1. 自定义规则[^custom-rules]
+2. 拦截弹窗
+
+[^custom-rules]: [QQ 正在尝试读取你的浏览记录 - V2EX](https://www.v2ex.com/t/745030)
+
+## 适合谁
 
 - **只想让荣耀管家轻量**：先看 `docs/components.md` 的“保留 / 关闭”表；不要直接跑脚本。
 - **想换杀软**：先看 `docs/huorong.md`；不要同时开两个实时防护。
