@@ -1,0 +1,62 @@
+[
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnTrustCircleService.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnExScreen.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnCloudService.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAMessageCenter.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAProcessWatcher.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAAntiVirus.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnTrustCircleService.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnExScreen.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "HnCloudService.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAMessageCenter.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAProcessWatcher.exe",
+    "Debugger": null
+  },
+  {
+    "Base": "HKLM:\\SOFTWARE\\WOW6432Node\\Microsoft\\Windows NT\\CurrentVersion\\Image File Execution Options",
+    "Name": "MBAAntiVirus.exe",
+    "Debugger": null
+  }
+]

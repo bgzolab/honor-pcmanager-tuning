@@ -1,0 +1,6 @@
+*.7z
+*.zip
+*.log
+*.tmp
+*.bak
+state-*.txt
