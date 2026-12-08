@@ -120,7 +120,7 @@ pwsh -NoProfile -File .\scripts\backup-honor-pcmanager.ps1 -Archive
 
 ## 火绒自定义规则（可选）
 
-`rules/huorong-hips-rules.json` 是 21 条火绒 6.x 自定义 HIPS 规则，补内置防护的空档；默认 20 条启用，`[严格]` 那条关闭。导入步骤、规则表、误报处理见 `docs/huorong-rules.md`。
+`rules/huorong-hips-rules.json` 是 22 条火绒 6.x 自定义 HIPS 规则，补内置防护的空档；默认 21 条启用，`[严格]` 那条关闭。导入步骤、规则表、误报处理见 `docs/huorong-rules.md`。
 
 不导入也能正常用火绒；它只是可选的加固层，不替代实时防护。
 

@@ -929,7 +929,7 @@
     {
       "id": 9016,
       "power": 1,
-      "name": "[脚本] 阻止 mshta/wscript/cscript 启动",
+      "name": "[脚本] mshta/wscript/cscript 启动",
       "procname": "*",
       "cmdline": "*",
       "p_procname": "*",
@@ -952,7 +952,7 @@
           "montype": 0,
           "action_type": 16,
           "res_path": "*\\cscript.exe",
-          "res_cmdline": "*"
+          "res_cmdline": "*\\Users\\*"
         }
       ]
     },
@@ -1061,7 +1061,7 @@
     {
       "id": 9020,
       "power": 1,
-      "name": "[脚本] PowerShell 写服务注册表",
+      "name": "[脚本] PowerShell 改服务关键值",
       "procname": "*\\powershell.exe",
       "cmdline": "*",
       "p_procname": "*",
@@ -1071,7 +1071,19 @@
         {
           "montype": 2,
           "action_type": 5,
-          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*",
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\ImagePath",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\ServiceDll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\Parameters\\ServiceDll",
           "res_cmdline": "*"
         }
       ]
@@ -1079,7 +1091,7 @@
     {
       "id": 9021,
       "power": 1,
-      "name": "[脚本] PowerShell 7 写服务注册表",
+      "name": "[脚本] PowerShell 7 改服务关键值",
       "procname": "*\\pwsh.exe",
       "cmdline": "*",
       "p_procname": "*",
@@ -1089,7 +1101,55 @@
         {
           "montype": 2,
           "action_type": 5,
-          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*",
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\ImagePath",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\ServiceDll",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 2,
+          "action_type": 5,
+          "res_path": "HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Services\\*\\Parameters\\ServiceDll",
+          "res_cmdline": "*"
+        }
+      ]
+    },
+    {
+      "id": 9022,
+      "power": 1,
+      "name": "[隐私] 保护 SSH 密钥与 psws 口令",
+      "procname": "*",
+      "cmdline": "*",
+      "p_procname": "*",
+      "p_cmdline": "*",
+      "treatment": 1,
+      "policies": [
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Users\\*\\.ssh",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\Users\\*\\.ssh\\*",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\dotfiles\\psws",
+          "res_cmdline": "*"
+        },
+        {
+          "montype": 1,
+          "action_type": 13,
+          "res_path": "*\\dotfiles\\psws\\*",
           "res_cmdline": "*"
         }
       ]
