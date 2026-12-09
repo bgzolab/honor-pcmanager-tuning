@@ -42,9 +42,9 @@
   - `HnTrustCircleService.exe`
   - `HnExScreen.exe`
   - `HnCloudService.exe`
-  - `MBAMessageCenter.exe`
-  - `MBAProcessWatcher.exe`
   - `MBAAntiVirus.exe`
+  - `HiViewEngine.exe`
+- 有意保留：`MBAMessageCenter.exe`、`MBAProcessWatcher.exe`——挡掉后"设置 → 电源安全管理"无法切换挡位；消息中心开机偶发 `0xc000000d` 崩溃，但看护进程会把它拉起来。
 - 保留的荣耀核心进程：
   - `PCManagerMainService.exe` / `MBAMainService`
   - `HnPerformanceCenter.exe`
@@ -52,7 +52,7 @@
   - `HnPerfPowerNexus.exe`
   - `osdservice.exe`
   - `ControlCenterTrayUI.exe`
-- 调优后荣耀管家内存约 **265MB**（之前约 **629MB**）
+- 早期六项全挡时荣耀管家约 **265MB**（之前约 **629MB**）；保留消息中心后以 `check-state.ps1` 实测为准
 - `Dokan2` 仍在运行，Mountain Duck 不受影响
 - 虚拟显示器 `OrayIddDriver` 和 `Honor Virtual Display` 仍处于禁用状态
 - `HnUpdateService`：**Manual**（当前仍在运行；下次开机不会自动启动）
@@ -173,6 +173,7 @@ pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
 - IFEO 不是荣耀官方开关。荣耀电脑管家升级后可能报"组件缺失"，也可能改 exe 名字；升级后要复查。
 - 不要挡 `PCManagerMainService.exe`、`HnPerformanceCenter.exe`、`HnRSMService.exe`、`HnPerfPowerNexus.exe`、`osdservice.exe` 或 `ControlCenterTrayUI.exe`。
 - 不要为了去掉托盘/进程而卸载荣耀 TrustCircle 组件；`Dokan2` 可能被 Mountain Duck 使用。
+- 不要为了省内存再挡 `MBAMessageCenter.exe` / `MBAProcessWatcher.exe`：电源管理挡位会变成不可调，详见 `docs/components.md`。
 - 不要关火绒实时防护，尤其 Defender 已经是 Passive。
 - 睡眠/S0ix 风险是另一条线，见 `docs/known-issues.md`。
 - 备份里可能包含设备 ID 和日志，不要公开分享。

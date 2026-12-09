@@ -1,6 +1,8 @@
 # Block optional HONOR PC Manager background processes with IFEO.
 # Run as Administrator. Reversible with restore-honor-extras.ps1.
 # The core service (PCManagerMainService / MBAMainService) is not touched.
+# MBAMessageCenter.exe and MBAProcessWatcher.exe are intentionally kept:
+# blocking them breaks the power mode selector in PC Manager.
 
 $ErrorActionPreference = 'Stop'
 
@@ -13,9 +15,8 @@ $names = @(
     'HnTrustCircleService.exe',
     'HnExScreen.exe',
     'HnCloudService.exe',
-    'MBAMessageCenter.exe',
-    'MBAProcessWatcher.exe',
-    'MBAAntiVirus.exe'
+    'MBAAntiVirus.exe',
+    'HiViewEngine.exe'
 )
 
 $bases = @(

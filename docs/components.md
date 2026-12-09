@@ -1,6 +1,6 @@
 # 组件清单：保留 / 关闭 / 恢复
 
-内存数字来自 2026-12-06 重启后的实测，会随版本和运行状态波动。
+内存数字来自 2026-12-06 与 2026-12-09 重启后的实测，会随版本和运行状态波动。
 
 ## 保留的核心
 
@@ -24,11 +24,17 @@
 | `HnTrustCircleService.exe` | 150MB | 多屏协同/信任环/投屏 | 已挡 |
 | `HnExScreen.exe` | 37MB | 扩展屏（TrustCircle 子进程） | 已挡 |
 | `HnCloudService.exe` | 40MB | 荣耀云/备份/同步 | 已挡 |
-| `MBAMessageCenter.exe` | 97MB | 消息中心/通知；开机崩 `0xc000000d` | 已挡 |
-| `MBAProcessWatcher.exe` | 25MB | 消息中心看护 | 已挡 |
 | `MBAAntiVirus.exe` | 0 | 管家 AV UI；QAX 卸载后可能不存在 | 预防性已挡 |
+| `HiViewEngine.exe` | 31MB | HiView 日志/DFX 上报；文件在 TrustCircle，但由 `PCManagerMainService` 直接拉起 | 已挡 |
 
-关闭后荣耀管家约 **265MB**；被挡的 exe 不会再启动，但文件、驱动、`Dokan2` 都保留。
+早期连消息中心一起挡时约 **265MB**；现在有意保留消息中心，实际数字以 `check-state.ps1` 为准。被挡的 exe 不会再启动，但文件、驱动、`Dokan2` 都保留。
+
+## 有意保留的消息中心
+
+| 组件 | 约内存 | 为什么不挡 |
+|---|---:|---|
+| `MBAMessageCenter.exe` | 99MB | 宿主了 `MBAMessageCenter.ControlCenter` 插件；挡掉后“设置 → 电源安全管理”无法切换挡位，只能固定一挡。开机偶发 `0xc000000d`（`ntdll.dll`）崩溃，但保留后仍能正常服务。 |
+| `MBAProcessWatcher.exe` | 25MB | `PCManagerMainService_component.xml` 把它列为保活/停止服务时要结束的进程，是消息中心的看护；挡掉后崩溃不会被重新拉起。 |
 
 ## 其他组件
 
@@ -48,9 +54,8 @@
 HnTrustCircleService.exe
 HnExScreen.exe
 HnCloudService.exe
-MBAMessageCenter.exe
-MBAProcessWatcher.exe
 MBAAntiVirus.exe
+HiViewEngine.exe
 ```
 
 注册表位置：

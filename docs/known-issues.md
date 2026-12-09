@@ -42,15 +42,19 @@
 
 彻底禁用不受支持，可能被 Tamper Protection/更新还原。
 
-## 4. MBAMessageCenter 的 0xc000000d
+## 4. MBAMessageCenter 的 0xc000000d 与电源挡位
 
-20.0.0.60 的 `MBAMessageCenter.exe` 每次开机崩两次：
+20.0.0.60 的 `MBAMessageCenter.exe` 开机崩一到两次：
 
 ```
-0xc000000d (invalid parameter)
+0xc000000d (invalid parameter)  faulting module: ntdll.dll
 ```
 
-这是管家消息中心自己的 bug，不是火绒冲突。IFEO 后它不再启动，崩溃也停止。要恢复消息中心，删除对应 IFEO 并重启；崩溃可能回来。
+这是管家消息中心自己的 bug，不是火绒冲突。它宿主了 `MBAMessageCenter.ControlCenter` 插件；挡掉后"设置 → 电源安全管理"无法切换挡位，只能固定一挡。`MBAProcessWatcher.exe` 是它的看护（`PCManagerMainService_component.xml` 把它列为保活进程），负责崩溃后重新拉起。
+
+权衡：保留两个进程（当前做法）可以正常调电源挡位，代价是开机那两次崩溃；挡掉它们能省约 124MB 且不再崩，但电源管理会退化。不要只挡看护进程——那样崩溃后没人拉起，效果等同于挡掉消息中心。
+
+要根治需要抓一次 WER dump 看 `ntdll.dll` 里的调用栈；目前没有 minidump。
 
 ## 5. QAX 残留壳
 

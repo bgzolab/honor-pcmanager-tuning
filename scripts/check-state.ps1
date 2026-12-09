@@ -32,8 +32,13 @@ Get-Process HnPerformanceCenter, HnRSMService, HnPerfPowerNexus, osdservice, Con
     Format-Table -AutoSize
 
 '--- Blocked HONOR processes (should be empty) ---'
-Get-Process HnTrustCircleService, HnExScreen, HnCloudService, MBAMessageCenter, MBAProcessWatcher, MBAAntiVirus -ErrorAction SilentlyContinue |
+Get-Process HnTrustCircleService, HnExScreen, HnCloudService, MBAAntiVirus, HiViewEngine -ErrorAction SilentlyContinue |
     Select-Object Name, Id |
+    Format-Table -AutoSize
+
+'--- Intentionally kept message-center processes ---'
+Get-Process MBAMessageCenter, MBAProcessWatcher -ErrorAction SilentlyContinue |
+    Select-Object Name, Id, @{n='WS_MB';e={[math]::Round($_.WorkingSet64/1MB)}} |
     Format-Table -AutoSize
 
 '--- IFEO entries ---'
@@ -41,7 +46,7 @@ $bases = @(
     'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options',
     'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion\Image File Execution Options'
 )
-$names = @('HnTrustCircleService.exe','HnExScreen.exe','HnCloudService.exe','MBAMessageCenter.exe','MBAProcessWatcher.exe','MBAAntiVirus.exe')
+$names = @('HnTrustCircleService.exe','HnExScreen.exe','HnCloudService.exe','MBAAntiVirus.exe','HiViewEngine.exe')
 $rows = foreach ($base in $bases) {
     foreach ($name in $names) {
         $key = Join-Path $base $name
@@ -55,7 +60,7 @@ $rows | Sort-Object Name | Format-Table -AutoSize
 
 '--- HONOR memory total ---'
 $honor = Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match 'HONOR|PCManager|MBA|Hn|Guard|OSD|ControlCenter' }
+    Where-Object { $_.Name -match 'HONOR|PCManager|MBA|Hn|Guard|OSD|ControlCenter|HiView|MessageCenter' }
 $honor | Select-Object Name, @{n='WS_MB';e={[math]::Round($_.WorkingSet64/1MB)}} |
     Sort-Object WS_MB -Descending | Format-Table -AutoSize
 'HONOR total: {0:N0} MB' -f (($honor | Measure-Object WorkingSet64 -Sum).Sum / 1MB)

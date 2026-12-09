@@ -12,9 +12,8 @@ $names = @(
     'HnTrustCircleService.exe',
     'HnExScreen.exe',
     'HnCloudService.exe',
-    'MBAMessageCenter.exe',
-    'MBAProcessWatcher.exe',
-    'MBAAntiVirus.exe'
+    'MBAAntiVirus.exe',
+    'HiViewEngine.exe'
 )
 
 $bases = @(
