@@ -12,7 +12,6 @@
 [^custom-rules]: [QQ 正在尝试读取你的浏览记录 - V2EX](https://www.v2ex.com/t/745030)
 
 > 前奇安信员工，非产品线，天擎防护能力怎么样我不好说，但是监控能力我是说见识过的😀
-> 国外产品的话也可以去看看美国佬的 sentinelone ，金拱门和漂亮国麦当劳用的都是这个
 > https://www.v2ex.com/t/1063399
 
 ## 适合谁
@@ -65,7 +64,7 @@
 2. 备份荣耀电脑管家 20.0.0.50 和 20.0.0.60（文件、注册表、服务、驱动、配置）。
 3. 升级到 20.0.0.60。
 4. 禁用两个虚拟显示器。
-5. 通过 `qspublic` 卸载器卸载自带奇安信，安装火绒。
+5. 通过 `qspublic` 卸载器卸载自带奇安信，运行 dControl 禁掉 Windows Defender，再安装火绒。
 6. 用 IFEO 挡住荣耀管家的可选后台进程，保留硬件/性能核心。
 7. 重启后验证 IFEO 仍生效、核心服务仍运行。
 8. 将 `HnUpdateService` 设为 Manual，将 `QAXDefender.SDK` 设为 Disabled。
@@ -186,10 +185,9 @@ pwsh -NoProfile -File .\scripts\restore-from-backup.ps1 `
 
 1. Honor 禁用 AI 组件相关 https://github.com/ZiyanZhuang/HONOR-AI-Service-Disable-Scripts
 2. 火绒规则相关：
-  1. https://github.com/tutugreen/Huorong-Rules
-  2. https://github.com/JerryLinLinLin/Huorong-ATP-Rules
-  3. https://github.com/12sdj/Huorong-Internet-Security-HIPSRules
-  4. https://gist.github.com/pansila/981708b1fa0ec75b93ef5e7d4bef8a74
-  5. https://github.com/tutugreen/Huorong-Rules
-  6. https://github.com/Linzh7/Huorong-HIPS
-
+    1. https://github.com/tutugreen/Huorong-Rules
+    2. https://github.com/JerryLinLinLin/Huorong-ATP-Rules
+    3. https://github.com/12sdj/Huorong-Internet-Security-HIPSRules
+    4. https://gist.github.com/pansila/981708b1fa0ec75b93ef5e7d4bef8a74
+    5. https://github.com/tutugreen/Huorong-Rules
+    6. https://github.com/Linzh7/Huorong-HIPS
