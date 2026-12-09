@@ -743,24 +743,6 @@
           "action_type": 13,
           "res_path": "*.7z.exe",
           "res_cmdline": "*"
-        },
-        {
-          "montype": 1,
-          "action_type": 13,
-          "res_path": "*.pdf.lnk",
-          "res_cmdline": "*"
-        },
-        {
-          "montype": 1,
-          "action_type": 13,
-          "res_path": "*.docx.lnk",
-          "res_cmdline": "*"
-        },
-        {
-          "montype": 1,
-          "action_type": 13,
-          "res_path": "*.jpg.lnk",
-          "res_cmdline": "*"
         }
       ]
     },
@@ -1060,7 +1042,7 @@
     },
     {
       "id": 9020,
-      "power": 1,
+      "power": 0,
       "name": "[脚本] PowerShell 改服务关键值",
       "procname": "*\\powershell.exe",
       "cmdline": "*",
@@ -1090,7 +1072,7 @@
     },
     {
       "id": 9021,
-      "power": 1,
+      "power": 0,
       "name": "[脚本] PowerShell 7 改服务关键值",
       "procname": "*\\pwsh.exe",
       "cmdline": "*",

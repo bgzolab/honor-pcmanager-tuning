@@ -1,6 +1,6 @@
 # 火绒 6.0 自定义 HIPS 规则
 
-`rules/huorong-hips-rules.json` 是给火绒 6.x 用的一组自定义规则，共 22 条，默认启用 21 条、关闭 1 条。
+`rules/huorong-hips-rules.json` 是给火绒 6.x 用的一组自定义规则，共 22 条，默认启用 19 条、关闭 3 条。
 
 它不替代火绒的病毒防护，也不是“万能防毒包”，只补内置防护没覆盖的行为：Office 拉起脚本宿主、脚本宿主偷浏览器数据、伪装文档、辅助功能后门、UAC 绕过等。内置防护已经覆盖的启动项、IFEO、hosts、MBR、certutil 下载等，这里不重复。
 
@@ -18,7 +18,7 @@
 
 1. 火绒主界面 → 防护中心 → 高级防护 → 自定义规则，打开开关。
 2. 点“自定义规则”右侧的设置 → 导入 → 选 `rules/huorong-hips-rules.json`。
-3. 导入后确认：21 条启用，`[严格] 文档被追加扩展名` 是关闭的。
+3. 导入后确认：19 条启用，3 条关闭：`[严格] 文档被追加扩展名`、`[脚本] PowerShell 改服务关键值`、`[脚本] PowerShell 7 改服务关键值`。
 4. “自动处理”页不用导入；本仓库不带 `auto.json`，弹窗时选“允许并记住”即可。
 
 更新已有规则时，导入只追加、不按 JSON 里的 `id` 覆盖。先导出备份，删掉旧的本仓库规则，再导入新文件，避免两套规则同时弹窗。
@@ -31,7 +31,7 @@
 | `[Office] WPS 文字 / 表格 / 演示 拉起脚本宿主` | 询问 | 同上，针对 WPS |
 | `[隐私] PowerShell / PowerShell 7 / WScript / CScript 读取浏览器数据` | 询问 | 读取 Chrome/Edge 的 Login Data、Cookies、Web Data、Local State，或 Firefox 的 logins.json、key4.db、cookies.sqlite（标准路径和 scoop persist 都算） |
 | `[隐私] 保护 SSH 密钥与 psws 口令` | 询问 | 创建/修改/删除 `~\.ssh` 或 `dotfiles\psws` 下的内容；只保护写入，不监控读取 |
-| `[勒索] 伪装文档双扩展名` | 询问 | 创建/改名/删除 `*.pdf.exe`、`*.docx.exe`、`*.jpg.lnk` 等 |
+| `[勒索] 伪装文档双扩展名` | 询问 | 创建/改名/删除 `*.pdf.exe`、`*.docx.exe` 等；不监控 `.lnk`，见下 |
 | `[严格] 文档被追加扩展名` | **关闭** | 创建/改名/删除 `*.docx.xxx` 等；备份软件也会触发，确认能接受再开 |
 | `[系统] 辅助功能程序被替换` | 询问 | 修改/删除 sethc、utilman、osk、magnify、AtBroker、DisplaySwitch、Narrator |
 | `[系统] Defender 排除项被修改` | 询问 | 写 Defender 的 Exclusions 或 Policies |
@@ -39,17 +39,23 @@
 | `[脚本] mshta/wscript/cscript 启动` | 询问 | 任何程序启动 mshta 或 wscript；cscript 只在命令行含 `\Users\` 时询问，见下 |
 | `[脚本] regsvr32 / rundll32 从下载目录加载 DLL` | 询问 | 从 Downloads 或 Desktop 读 dll/ocx |
 | `[脚本] 阻止从回收站/卷影执行` | **阻止** | 从 `$Recycle.Bin`、`RECYCLER`、`System Volume Information` 启动程序 |
-| `[脚本] PowerShell / PowerShell 7 改服务关键值` | 询问 | 直接写 `Services` 下的 `ImagePath`、`ServiceDll`、`Parameters\ServiceDll`，不再管 `Start` 等普通值 |
+| `[脚本] PowerShell / PowerShell 7 改服务关键值` | **关闭** | 直接写 `Services` 下的 `ImagePath`、`ServiceDll`、`Parameters\ServiceDll`，不再管 `Start` 等普通值 |
 
 完整路径见 `rules/huorong-hips-rules.json`。规则按程序拆开，实际名字是 `[Office] Word 拉起脚本宿主` 这种；表里把同类合并展示。
+
+默认关闭的三条都在作者机器上误报/弹窗太频繁，规则内容仍保留在文件里；觉得能接受的话，单独把对应规则的 `power` 改成 `1` 即可，不用关整组自定义防护。
+
+### 为什么不监控 `.lnk`
+
+Windows 的「最近使用的文件」和跳转列表会为打开过的图片、文档自动生成 `photo.jpg.lnk` 这类快捷方式，看一次就建一次。原规则的 `*.jpg.lnk`、`*.pdf.lnk`、`*.docx.lnk` 会把这种正常行为当成双扩展名勒索，弹窗没完。真正的伪装是 `photo.jpg.exe`，所以这三条 policy 已删，其余 `*.exe` 模式照常询问。
 
 ### 为什么 cscript 只问用户目录
 
 荣耀电脑管家的 `SystemDetectPlugin.dll` 会调用 `cscript.exe` 跑 `C:\Windows\SysWOW64\slmgr.vbs -dlv` 和 Office 的 `OSPP.VBS /dstatus`，只是查 Windows/Office 激活状态。全局拦 cscript 会周期性误报，所以只保留命令行里带 `\Users\` 的 cscript（Downloads、桌面、AppData 里的脚本）；系统目录和 Office 目录的脚本不触发。Office/WPS 文档拉起 cscript 仍由各自的规则询问。
 
-### 为什么 PowerShell 服务规则变窄了
+### 为什么 PowerShell 服务规则关掉了
 
-原来的 `HKLM\SYSTEM\CurrentControlSet\Services\*` 连 `Start`、`Tcpip\Parameters` 这类普通值都算，安装器和自己的调优都会弹。现在只问三个能做成持久化的值：`ImagePath`、`ServiceDll`、`Parameters\ServiceDll`。改服务启动方式、网络参数不会再触发。
+原来的 `HKLM\SYSTEM\CurrentControlSet\Services\*` 连 `Start`、`Tcpip\Parameters` 这类普通值都算，安装器和自己的调优都会弹；后来已经收窄到 `ImagePath`、`ServiceDll`、`Parameters\ServiceDll` 三个可持久化的值。即便这样还是嫌吵，现在默认关闭，想恢复就把 `9020`、`9021` 的 `power` 改回 `1`。
 
 ### 保护 .ssh 和 psws
 
