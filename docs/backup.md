@@ -44,6 +44,27 @@ backups/HONOR-PCManager-<version>_<date>/
 - 服务/驱动/进程/计划任务/启动项/电源配置清单
 - INF 和可读的 DriverStore 驱动目录
 
+## 完整注册表备份（安装荣耀管家前）
+
+定向备份只覆盖荣耀管家相关键。要在安装/升级前留一份**全量注册表快照**，用另一个脚本：
+
+```powershell
+# 管理员 PowerShell，在仓库根目录执行
+pwsh -NoProfile -File .\scripts\backup-full-registry.ps1
+
+# 同时注册每周日 03:00 的定时任务（真正注册需再加 -Confirm）
+pwsh -NoProfile -File .\scripts\backup-full-registry.ps1 -InstallTask
+pwsh -NoProfile -File .\scripts\backup-full-registry.ps1 -InstallTask -Confirm
+```
+
+输出到 `backups/registry-full/<时间戳>/`，包含 `HKLM`、`HKCU`、`HKCR`、`HKU`、`HKCC` 五个根的 `.reg` 文件和 `manifest.txt`（大小 + SHA-256）。默认只保留最近 4 份，用 `-Keep` 改。任务以当前用户的最高权限运行，不需要存密码。
+
+限制：
+
+- `.reg` 导出不含 ACL/所有权；受保护键（如 SAM、SECURITY）可能跳过，导出时会给警告。
+- 导入是“覆盖合并”，不会删除备份之后新增的键；要整体回滚请配合系统还原点。
+- 全量导出可能包含凭据、令牌等敏感数据；目录权限已收紧，但**不要提交、上传或分享**。
+
 ## 限制
 
 - 脚本**不会停止服务**；被进程占用的文件（例如奇安信的 LevelDB 日志）可能被跳过。

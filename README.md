@@ -85,6 +85,7 @@ rules/
   huorong-hips-rules.json  # 可直接导入的火绒 6.x 规则
 scripts/
   backup-honor-pcmanager.ps1  # 生成自己的备份
+  backup-full-registry.ps1    # 全量注册表导出 + 可选每周定时任务
   check-state.ps1             # 只读状态检查
   disable-honor-extras.ps1    # 高级：应用 IFEO
   restore-honor-extras.ps1    # 高级：撤销 IFEO
