@@ -32,9 +32,7 @@ pwsh -NoProfile -File .\scripts\cleanup-qax.ps1 -DeleteService -DeleteFiles
 
 - 版本：火绒安全软件 6.0.13.4
 - 安装后必须重启，让驱动和安全中心注册完成。
-- 重启后 Windows 安全中心应同时显示：
-  - Windows Defender（Passive）
-  - 火绒安全软件（active）
+- 重启后 Windows 安全中心应显示火绒安全软件（active）；Defender 是否出现取决于它是 Passive 还是被禁用（见第 4 节）。
 
 验证：
 
@@ -55,10 +53,10 @@ Get-CimInstance Win32_SystemDriver |
 - `sysdiag` 驱动 Running/System；
 - `HipsDaemon` Running/Auto；
 - `HRWSCCtrl` Running/Manual；
-- `AMRunningMode = Passive Mode`；
-- `RealTimeProtectionEnabled = False`。
+- 火绒在安全中心注册为 active；
+- Defender 的状态见第 4 节：作者机器上是 Disabled，`AMRunningMode = Not running`。
 
-Defender Passive 是第三方 AV 接管后的正常状态，不是"两个杀软同时在实时扫描"。
+如果 Defender 是 Passive Mode，那是第三方 AV 接管后的正常状态，不是"两个杀软同时在实时扫描"；作者机器不是这个状态。
 
 ## 3. 火绒安装时的一次崩溃
 
@@ -75,29 +73,20 @@ Defender Passive 是第三方 AV 接管后的正常状态，不是"两个杀软�
 3. 检查是否还有 QAX 驱动/服务残留；
 4. 不要同时开火绒和 Defender 的实时防护。
 
-## 4. Defender 仍然常驻
+## 4. 作者机器上的 Defender 是被工具禁用的
 
-即使火绒接管，Windows 仍会保留：
+第三方 AV 接管后的常见状态是 Defender Passive 并常驻（`MsMpEng.exe` 空闲、保留定义更新和兜底）。但这台机器不是 Passive，而是被 Sordum 的 **Defender Control v2.1** 三重禁用：
 
-- `WinDefend` 服务（Running/Automatic）
-- `MsMpEng.exe`（约 162MB，CPU 0）
-- `MpDefenderCoreService` / `SecurityHealthService`
+- 工具目录：`C:\Users\bgzo\scoop\manually\00.sordum-windows-defender-block`
+- `dControl.ini` 里有 `BlockMpcmdrun=1`，`[Service_List]` 把 `WinDefend`、`WdFilter`、`WdNisDrv`、`WdNisSvc` 都标为 `x,4`（`4` = Disabled）；
+- 实测四个服务都是 `Stopped / Disabled`，`HKLM\SYSTEM\CurrentControlSet\Services\WinDefend\Start=4`；
+- 策略键 `HKLM\SOFTWARE\Policies\Microsoft\Windows Defender` 里 `DisableAntiSpyware=1`、`DisableAntiVirus=1`；
+- `HKLM` 两个 base 的 IFEO 下都有 `mpcmdrun.exe → C:\Windows\System32\systray.exe`；
+- `Get-MpComputerStatus` 显示 `AMRunningMode = Not running`、`RealTimeProtectionEnabled = False`。
 
-这是 Windows 的设计：第三方 AV 注册后 Defender 进入 Passive，保留定义更新、按需扫描和兜底，不会卸载。
+`mpcmdrun.exe` 的 IFEO **不是本仓库脚本加的**——仓库脚本只处理荣耀管家的 exe。只删 IFEO 不会恢复 Defender，因为服务和策略仍然是禁用的；要恢复请用该工具的 Enable，或手动还原服务启动类型和策略。
 
-不要：
-
-- `sc.exe config WinDefend start= disabled`
-- 删除 Defender 文件
-- 关闭 Huorong 实时防护
-
-如果只是想减少活动，在 Windows 安全中心关闭"定期扫描"，或：
-
-```powershell
-Set-MpPreference -ScanScheduleDay 8
-```
-
-彻底禁用 Defender 在 Windows 11 客户端不受支持，可能被 Tamper Protection/更新还原，也会失去兜底。详见 `known-issues.md`。
+风险：这种禁用不受官方支持，可能被 Tamper Protection / 系统更新还原成另一种状态，也会失去 Defender 兜底。本文不推荐照做；一般只需要让 Defender 待在 Passive。
 
 ## 5. 如果火绒没有注册
 

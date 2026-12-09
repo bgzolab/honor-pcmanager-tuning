@@ -60,7 +60,7 @@ $rows | Sort-Object Name | Format-Table -AutoSize
 
 '--- HONOR memory total ---'
 $honor = Get-Process -ErrorAction SilentlyContinue |
-    Where-Object { $_.Name -match 'HONOR|PCManager|MBA|Hn|Guard|OSD|ControlCenter|HiView|MessageCenter' }
+    Where-Object { $_.Name -match 'HONOR|PCManager|MBA|Hn|Guard|OSD|ControlCenter|HiView|MessageCenter|Decision|LinkTurbo' }
 $honor | Select-Object Name, @{n='WS_MB';e={[math]::Round($_.WorkingSet64/1MB)}} |
     Sort-Object WS_MB -Descending | Format-Table -AutoSize
 'HONOR total: {0:N0} MB' -f (($honor | Measure-Object WorkingSet64 -Sum).Sum / 1MB)

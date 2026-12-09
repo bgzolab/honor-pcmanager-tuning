@@ -24,23 +24,18 @@
 
 后台服务/风扇/性能模式不受影响。
 
-## 3. Defender 仍是 Passive
+## 3. Defender 不是 Passive，是被工具禁用
 
-火绒接管后：
+火绒接管后的常见状态是 Defender Passive（`MsMpEng` 空闲）；但这台机器上：
 
-- Windows 安全中心同时显示 Defender 和火绒；
-- `AMRunningMode=Passive Mode`；
-- `RealTimeProtectionEnabled=False`；
-- `MsMpEng` 约 162MB / 0 CPU，空闲。
+- `WinDefend`、`WdFilter`、`WdNisDrv`、`WdNisSvc` 都是 `Stopped / Disabled`；
+- `AMRunningMode=Not running`、`RealTimeProtectionEnabled=False`；
+- 策略 `DisableAntiSpyware=1`、`DisableAntiVirus=1`；
+- `mpcmdrun.exe` 有 IFEO（`Debugger=systray.exe`），两个 base 都有。
 
-这是正常设计，不是双实时杀毒。Windows 11 客户端不能干净卸载 Defender；不要 `sc config WinDefend disabled`，不要删文件。
+来源是 `C:\Users\bgzo\scoop\manually\00.sordum-windows-defender-block` 的 Defender Control v2.1（`dControl.ini` 里 `BlockMpcmdrun=1`），不是本仓库脚本，详见 `huorong.md` 第 4 节。
 
-减少活动：
-
-- Windows 安全中心 → 定期扫描 → 关；
-- 或 `Set-MpPreference -ScanScheduleDay 8`。
-
-彻底禁用不受支持，可能被 Tamper Protection/更新还原。
+这种禁用不受官方支持，可能被 Tamper Protection/更新还原，也失去 Defender 兜底。要恢复请用该工具的 Enable，不要只删 IFEO——服务和策略仍然是禁用的。
 
 ## 4. MBAMessageCenter 的 0xc000000d 与电源挡位
 
