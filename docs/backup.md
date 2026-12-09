@@ -55,6 +55,9 @@ pwsh -NoProfile -File .\scripts\backup-full-registry.ps1
 # 同时注册每周日 03:00 的定时任务（真正注册需再加 -Confirm）
 pwsh -NoProfile -File .\scripts\backup-full-registry.ps1 -InstallTask
 pwsh -NoProfile -File .\scripts\backup-full-registry.ps1 -InstallTask -Confirm
+
+# 删掉定时任务
+Unregister-ScheduledTask -TaskName 'HONOR-Tuning-RegistryBackup' -Confirm:$false
 ```
 
 输出到 `backups/registry-full/<时间戳>/`，包含 `HKLM`、`HKCU`、`HKCR`、`HKU`、`HKCC` 五个根的 `.reg` 文件和 `manifest.txt`（大小 + SHA-256）。默认只保留最近 4 份，用 `-Keep` 改。任务以当前用户的最高权限运行，不需要存密码。
